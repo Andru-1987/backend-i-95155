@@ -1,10 +1,10 @@
-# PreEntrega
+# PreEntrega: API Inicial de Servicios y Reservas con FileSystem
 
 ### Consigna y Estructura Obligatoria
 
 Desarrollar una API REST con Node.js, Express y ESM (`"type": "module"`) que gestione los recursos `services` y `bookings` con persistencia física en archivos JSON (`services.json` y `bookings.json`) dentro de un repositorio público de GitHub.
 
-```text
+```bash
 src/
 ├── config/
 │   └── env.config.js
@@ -14,9 +14,6 @@ src/
 ├── managers/
 │   ├── BookingManager.js
 │   └── ServiceManager.js
-├── routes/
-│   ├── bookings.router.js
-│   └── services.router.js
 ├── app.js
 └── server.js
 package.json
@@ -26,14 +23,64 @@ README.md
 
 ```
 
-### Requerimientos Funcionales y Endpoints
+---
 
-1. **Recurso `services` (`ServiceManager.js` y `services.router.js`):**
-* **Modelo de datos:** `{ id, name, description, duration, price, category, available }`.
-* **`GET /api/services`:** Retorna todos los servicios almacenados (soporta filtrado por query params si se implementa en el router).
-* **`GET /api/services/:sid`:** Retorna el servicio correspondiente al `id` (200 OK) o error controlado si no existe (404 Not Found).
-* **`POST /api/services`:** Valida los campos obligatorios (`name`, `description`, `duration`, `price`, `category`, `available`), genera el `id` automáticamente en el servidor y persiste el nuevo registro (201 Created o 400 Bad Request).
-* **`PUT /api/services/:sid`:** Actualiza las propiedades enviadas manteniendo intacto el `id` original (200 OK o 404 Not Found).
-* **`DELETE /api/services/:sid`:** Elimina el servicio indicado por `id` y actualiza el archivo JSON (200 OK o 404 Not Found).
+### Recursos y Endpoints
 
+#### 1. Recurso `services` (`/api/services`)
+
+Cada servicio almacenado debe respetar la siguiente estructura:
+
+* `id`: Generado automáticamente (no debe enviarse en el `req.body`).
+* `name`: String.
+* `description`: String.
+* `duration`: Number (duración estimada).
+* `price`: Number.
+* `category`: String.
+* `available`: Boolean.
+
+| Método | Ruta | Descripción |
+| --- | --- | --- |
+| `GET` | `/api/services` | Devuelve todos los servicios registrados. |
+| `GET` | `/api/services/:sid` | Devuelve un servicio específico según su `id`. |
+| `POST` | `/api/services` | Crea un nuevo servicio validando todos los campos obligatorios. |
+| `PUT` | `/api/services/:sid` | Actualiza los datos de un servicio existente (el `id` es inmutable). |
+| `DELETE` | `/api/services/:sid` | Elimina un servicio por su `id`. |
+
+#### 2. Recurso `bookings` (`/api/bookings`)
+
+Cada reserva almacenada debe respetar la siguiente estructura:
+
+* `id`: Generado automáticamente.
+* `clientName`: String.
+* `clientEmail`: String.
+* `date`: String.
+* `time`: String.
+* `status`: String.
+* `services`: Array de objetos con el formato `{ service: idDelServicio, quantity: 1 }`. Si se agrega un servicio ya existente en el array, se incrementa su propiedad `quantity`.
+
+| Método | Ruta | Descripción |
+| --- | --- | --- |
+| `POST` | `/api/bookings` | Crea una nueva reserva (puede inicializarse con `services: []`). |
+| `GET` | `/api/bookings/:bid` | Devuelve una reserva específica según su `id`. |
+| `POST` | `/api/bookings/:bid/services/:sid` | Agrega un servicio a una reserva existente, validando que tanto la reserva (`:bid`) como el servicio (`:sid`) existan. |
+
+---
+
+### Capa de Persistencia (Managers)
+
+La lógica de lectura y escritura en el sistema de archivos mediante `fs.promises` debe encapsularse en clases independientes:
+
+* **`ServiceManager` (`services.json`)**:
+* `getServices()`
+* `getServiceById(sid)`
+* `addService(serviceData)`
+* `updateService(sid, updatedFields)`
+* `deleteService(sid)`
+
+
+* **`BookingManager` (`bookings.json`)**:
+* `createBooking(bookingData)`
+* `getBookingById(bid)`
+* `addServiceToBooking(bid, sid)`
 
