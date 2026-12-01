@@ -1,0 +1,75 @@
+[
+  {
+    "id": 1,
+    "clientName": "Camila Fernandez",
+    "clientEmail": "camila.fernandez@example.com",
+    "date": "2026-12-05",
+    "time": "10:00",
+    "status": "confirmed",
+    "services": [
+      {
+        "service": 2,
+        "quantity": 1
+      },
+      {
+        "service": 5,
+        "quantity": 2
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "clientName": "Lucas Martinez",
+    "clientEmail": "lucas.martinez@example.com",
+    "date": "2026-12-06",
+    "time": "15:30",
+    "status": "pending",
+    "services": [
+      {
+        "service": 11,
+        "quantity": 1
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "clientName": "Sofia Gomez",
+    "clientEmail": "sofia.gomez@example.com",
+    "date": "2026-12-07",
+    "time": "18:00",
+    "status": "pending",
+    "services": []
+  },
+  {
+    "id": 4,
+    "clientName": "Mateo Rodriguez",
+    "clientEmail": "mateo.rodriguez@example.com",
+    "date": "2026-12-08",
+    "time": "11:15",
+    "status": "cancelled",
+    "services": [
+      {
+        "service": 9,
+        "quantity": 1
+      },
+      {
+        "service": 10,
+        "quantity": 1
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "clientName": "Nahuel Barroso",
+    "clientEmail": "nahuel.barroso@yahoo.com.ar",
+    "date": "2026-12-09",
+    "time": "11:30",
+    "status": "pending",
+    "services": [
+      {
+        "service": 5,
+        "quantity": 10
+      }
+    ]
+  }
+]
